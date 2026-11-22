@@ -3527,8 +3527,6 @@ should be continued."
 
 (load-theme 'modus-vivendi t)
 
-(set-face-attribute 'term-color-green nil :foreground "#00c06f" :background "#2a5045")
-
 ;; (use-package modus-themes
 ;;   :custom
 ;;   (modus-themes-italic-constructs t)
@@ -4331,6 +4329,8 @@ should be continued."
               ("C-x <right>" . tab-bar-switch-to-next-tab)
               ("C-x C-<right>" . tab-bar-switch-to-next-tab))
   :config
+  (set-face-attribute 'term-color-green nil :foreground "#00c06f" :background "#2a5045")
+
   ;; kill term buffer after term exit
   (defun my/term-handle-exit (&rest _)
     (let ((kill-buffer-query-functions nil))
