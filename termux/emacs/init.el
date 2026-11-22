@@ -4331,6 +4331,7 @@ should be continued."
               ("C-x <right>" . tab-bar-switch-to-next-tab)
               ("C-x C-<right>" . tab-bar-switch-to-next-tab))
   :config
+  ;; kill term buffer after term exit
   (defun my/term-handle-exit (&rest _)
     (let ((kill-buffer-query-functions nil))
       (kill-buffer (current-buffer))))
@@ -4339,7 +4340,14 @@ should be continued."
   (defun my/term ()
     "Create a new term."
     (interactive)
-    (ansi-term explicit-shell-file-name (generate-new-buffer-name "*ansi-term*"))))
+    (ansi-term explicit-shell-file-name (generate-new-buffer-name "*ansi-term*")))
+
+  ;; on term exit, if process is running, do not ask to kill it
+  (defun my/no-query-on-exit-for-term ()
+    (let ((proc (get-buffer-process (current-buffer))))
+      (when (processp proc)
+        (set-process-query-on-exit-flag proc nil))))
+  (add-hook 'term-exec-hook #'my/no-query-on-exit-for-term))
 
 ;; (use-package coterm
 ;;   :straight nil
