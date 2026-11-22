@@ -4432,6 +4432,7 @@ Try:
               ("C-x <right>" . nil)
               ("C-h" . nil)
               ("C-h k" . nil)
+              ("C-c b" . consult-bookmark)
               ("C-x 2" . my/split-window-down)
               ("C-x 3" . my/split-window-right)
               ("C-x <left>" . tab-bar-switch-to-prev-tab)
