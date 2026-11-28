@@ -2361,7 +2361,9 @@ should be continued."
 
 (use-package org-sticky-header
   :after org
-  :hook (org-mode . org-sticky-header-mode))
+  :hook (org-mode . org-sticky-header-mode)
+  :custom
+  (org-sticky-header-always-show-header nil))
 
 (use-package org-download
   :demand t
