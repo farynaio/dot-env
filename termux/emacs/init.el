@@ -3048,6 +3048,8 @@ should be continued."
 (use-package dart-mode
   :hook ((dart-mode . my/eglot-ensure)))
 
+(use-package pine-script-mode)
+
 (use-package mmm-mode
   :demand t
   :commands mmm-mode
