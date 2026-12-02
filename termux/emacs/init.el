@@ -4707,7 +4707,9 @@ should be continued."
             :map notmuch-show-mode-map
             ("d" . my/notmuch-show-mark-message-deleted)
             ("D" . my/notmuch-show-mark-message-junk))
-      :hook ((notmuch-hello-mode-hook . hl-line-mode))
+      :hook
+      ((notmuch-hello-mode-hook . hl-line-mode)
+       (notmuch-message-mode-hook . turn-off-auto-fill))
       :custom
       (notmuch-show-depth-limit 1)
       (notmuch-show-logo nil)
