@@ -457,7 +457,12 @@
   :defer 1
   :bind
   (:map help-mode-map
-        ("q" . my/kill-current-buffer)))
+        ("q" . my/kill-current-buffer))
+  :config
+  (add-hook 'outline-minor-mode-hook
+            (lambda ()
+              (when (derived-mode-p 'help-mode)
+                (outline-hide-body)))))
 
 (use-package helpful
   :bind
