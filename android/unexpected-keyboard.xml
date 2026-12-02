@@ -2,10 +2,10 @@
 <keyboard name="QWERTY (Polski) Emacs" script="latin" bottom_row="false">
   <row>
     <key c="q" nw="`" ne="1" se="loc esc" sw="\@" />
-    <key c="w" nw="~" ne="2" sw="\#" />
-    <key c="e" nw="!" ne="3" se="ę" sw="$" />
-    <key c="r" ne="4" sw="%" />
-    <key c="t" ne="5" sw="^" />
+    <key c="w" nw="~" ne="2" sw="\#" se="" />
+    <key c="e" nw="!" ne="3" se="ę" sw="$" se="" />
+    <key c="r" nw=""  ne="4" sw="%" se="" />
+    <key c="t" nw="" ne="5" sw="^" se="" />
     <key c="y" ne="6" sw="&amp;" />
     <key c="u" ne="7" se="loc €" sw="*" />
     <key c="i" nw="loc accent_macron" ne="8" sw="+" />
@@ -15,7 +15,7 @@
   <row>
     <key width="1.5" c="a" nw="loc tab" se="ą"/>
     <key c="s" nw="loc accent_ring" ne="loc §" sw="loc ß" se="ś"/>
-    <key c="d" nw="loc accent_grave" ne="loc £" sw="loc accent_aigu"/>
+    <key c="d" nw="loc accent_grave" ne="loc £" />
     <key c="f" nw="loc accent_dot_above"  se="loc accent_ogonek"/>
     <key c="g" sw="loc accent_caron" nw="&lt;" ne="&gt;" />
     <key c="h" nw="{" ne="}" />
@@ -24,7 +24,7 @@
     <key width="1.5" c="l" nw="|" ne="/" sw="\" se="ł"/>
   </row>
   <row>
-    <key width="1.5" c="shift" ne="loc capslock"/>
+    <key width="1.5" role="action" c="shift" ne="loc capslock"/>
     <key c="z" se="ż"/>
     <key c="x" se="ź" ne="loc †"/>
     <key c="c" nw="loc accent_cedille" se="ć"/>
@@ -36,7 +36,7 @@
   </row>
 
 <row>
-<key width="1.7" c="ctrl" ne="loc meta" sw="loc switch_clipboard" se="loc switch_numeric"/>
+<key width="1.7" c="ctrl" ne="loc meta" sw="loc switch_clipboard"  se="loc switch_numeric"/>
 <key width="1.1" c="esc" nw="loc fn" sw="," se="switch_emoji" />
 
 <key width="4.4" c="space" w="cursor_left" e="cursor_right" n="cursor_up" s="cursor_down"/>
