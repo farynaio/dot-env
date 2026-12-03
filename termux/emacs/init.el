@@ -4330,6 +4330,7 @@ should be continued."
               ("C-x <right>" . nil)
               ("C-h" . nil)
               ("C-h k" . nil)
+              ("C-x b" . switch-to-buffer)
               ("C-c b" . consult-bookmark)
               ("C-x 2" . my/split-window-down)
               ("C-x 3" . my/split-window-right)
