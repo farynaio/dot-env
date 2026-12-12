@@ -1838,8 +1838,8 @@ Including indent-buffer, which should not be called automatically on save."
      (("c" dired-do-compress-to "compress")
       ("f" find-name-dired "find file by regexp")
       ("g" find-grep-dired "grep")
-      ("d" epa-dired-do-decrypt "decrypt file")
-      ("e" epa-dired-do-encrypt "encrypt file")
+      ("d" epa-dired-do-decrypt "gpg decrypt")
+      ("e" epa-dired-do-encrypt "gpg encrypt")
       ("v" epa-dired-do-verify "gpg verify"))))
 
   (pretty-hydra-define hydra-saf
