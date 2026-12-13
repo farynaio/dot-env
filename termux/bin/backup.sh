@@ -48,9 +48,20 @@ fi
 
 mkdir -p "$DEST_DIR"
 
+# GPG encrypt via pipe
 encrypt() {
   local output_file="$1"
   gpg --batch --yes --passphrase-fd 3 --symmetric --cipher-algo AES256 -o "$output_file" 3<<<"$PASSWORD"
+}
+
+# Workaround to access 'pm' command on SELinux restrictive Android variants
+pm() {
+  printf '%s\n' "$(command pm "$@" 2>&1 </dev/null)"
+}
+
+# Create list of installed apks
+list_packages() {
+  pm list packages -3 | encrypt "${DEST_DIR}/packages.txt.gpg"
 }
 
 # If 3rd param is provided it will create tar.gz.gpg archive, just copy otherwise.
@@ -103,7 +114,7 @@ saf_folder_copy() {
   cd "$cwd"
 }
 
-# excludes symbolic links
+# Excludes symbolic links
 create_encrypted_archive() {
   local output_file="${DEST_DIR}/${BACKUP_NAME}.tar.gz.gpg"
   local dirs_to_backup=("${DIRS_TO_BACKUP_HOME_ENCRYPTED[@]}")
@@ -126,10 +137,12 @@ create_encrypted_archive() {
 # Add more saf_folder_copy calls here
 # SAF_* variables are declared in .bashrc
 # TODO probably better to organize these as a loop through array
-saf_folder_copy "$BACKUP_SAF_BOOKS_URI" "Books" "$BACKUP_BOOKS_FILENAME"
+# saf_folder_copy "$BACKUP_SAF_BOOKS_URI" "Books" "$BACKUP_BOOKS_FILENAME"
 saf_folder_copy "$BACKUP_SAF_PASS_URI" "Pass" "$BACKUP_PASS_FILENAME"
 # saf_folder_copy "$BACKUP_SAF_VPN_URI" "VPN" "$BACKUP_VPN_FILENAME"
 saf_folder_copy "$BACKUP_SAF_EXPORTS_URI" "Exports" "$BACKUP_EXPORTS_FILENAME"
+
+list_packages
 
 create_encrypted_archive
 
