@@ -2619,6 +2619,7 @@ should be continued."
   :custom
   (eglot-extend-to-xref t)
   (eglot-autoshutdown t)
+  (eglot-code-action-indications '(left-fringe margin))
   :config
   (add-to-list 'eglot-ignored-server-capabilities :hoverProvider)
   (add-to-list 'eglot-ignored-server-capabilities :documentHighlightProvider)
