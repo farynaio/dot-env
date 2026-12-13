@@ -2947,7 +2947,7 @@ should be continued."
 (if (and (treesit-available-p) (treesit-ready-p 'bash))
     (use-package bash-ts-mode
       :straight nil
-      ;; :hook ((bash-ts-mode . my/sh-lsp-init))
+      :hook ((bash-ts-mode . my/eglot-ensure))
       :mode ("\\.bashrc\\'" "\\.bash_logout\\'" "\\.sh\\'" "\\.z?sh\\'" "\\.profile\\'"))
   (message "tree-sitter for bash not available, fallback to 'sh-mode'")
   (use-package sh-script
