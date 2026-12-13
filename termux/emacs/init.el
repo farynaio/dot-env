@@ -1707,8 +1707,7 @@ Including indent-buffer, which should not be called automatically on save."
      (("p" projectile-switch-project "project")
       ("o" projectile-find-other-file "other file")
       ("t" projectile-find-tag "tag")
-      ("g" projectile-grep "search")
-      ("s" yant/occur-current-project "grep"))))
+      ("s" projectile-grep "search"))))
 
   (pretty-hydra-define hydra-org
     (:hint nil :color teal :quit-key "q" :title (with-faicon "anchor" "Org" 1 -0.05))
@@ -1764,7 +1763,7 @@ Including indent-buffer, which should not be called automatically on save."
     (:hint nil :color teal :quit-key "q" :title (with-faicon "pencil" "Write" 1 -0.05))
     ("Language"
      (("d" ispell-change-dictionary "change dictionary")
-      ("s" (flyspell-mode 'toggle) "flyspell toggle")
+      ("c" (flyspell-mode 'toggle) "flyspell toggle")
       ("w" my/lang-toggle "language switch"))
      "Fix grammar"
      (("o" artbollocks-mode "artbollocks" :toggle t)
@@ -1783,7 +1782,7 @@ Including indent-buffer, which should not be called automatically on save."
      (("d" my/xref-find-definitions-at-point "find definitions")
       ("r" my/xref-find-references-at-point "find references")
       ("t" projectile-find-tag "find tag")
-      ("g" projectile-grep "git grep")
+      ("s" projectile-grep "git grep")
       ("i" consult-imenu "imenu"))))
 
   (pretty-hydra-define hydra-tab-bar
@@ -1838,7 +1837,7 @@ Including indent-buffer, which should not be called automatically on save."
     ("Action"
      (("c" dired-do-compress-to "compress")
       ("f" find-name-dired "find file by regexp")
-      ("g" find-grep-dired "grep")
+      ("s" find-grep-dired "grep")
       ("d" epa-dired-do-decrypt "gpg decrypt")
       ("e" epa-dired-do-encrypt "gpg encrypt")
       ("v" epa-dired-do-verify "gpg verify"))))
@@ -1861,7 +1860,7 @@ Including indent-buffer, which should not be called automatically on save."
       ("l" denote-link "link")
       ("b" denote-backlinks "backlinks")
       ("d" denote-dired "dired")
-      ("g" denote-grep "grep"))))
+      ("s" denote-grep "grep"))))
 
   (pretty-hydra-define hydra-base
     (:hint nil :color teal :quit-key "q" :title (with-faicon "coffee" "Main" 1 -0.05))
