@@ -2833,39 +2833,15 @@ should be continued."
 
 (defun my/xref-find-references-at-point ()
   (interactive)
-  (if lsp-managed-mode
+  (if (and (boundp 'lsp-managed-mode) lsp-managed-mode)
       (funcall-interactively 'lsp-ui-peek-find-references)
-    (let* ((symbol (symbol-at-point))
-           (symbols-names (mapcar 'symbol-name (apropos-internal ".*")))
-           (symbol (if (symbol-function symbol) (symbol-name symbol) ""))
-           (symbol (if (and (not (string-empty-p symbol)) (seq-some (lambda (i) (string-match-p (regexp-quote symbol) i)) symbols-names)) symbol ""))
-           (function-name
-            (funcall
-             completing-read-function
-             "Find references to: "
-             symbols-names
-             'commandp
-             t
-             symbol)))
-      (funcall-interactively 'xref-find-references function-name))))
+    (funcall-interactively 'xref-find-references (symbol-at-point))))
 
 (defun my/xref-find-definitions-at-point ()
   (interactive)
-  (if lsp-managed-mode
+  (if (and (boundp 'lsp-managed-mode) lsp-managed-mode)
       (funcall-interactively 'lsp-ui-peek-find-definitions)
-    (let* ((symbol (symbol-at-point))
-           (symbols-names (mapcar 'symbol-name (apropos-internal ".*")))
-           (symbol (if (symbol-function symbol) (symbol-name symbol) ""))
-           (symbol (if (and (not (string-empty-p symbol)) (seq-some (lambda (i) (string-match-p (regexp-quote symbol) i)) symbols-names)) symbol ""))
-           (function-name
-            (funcall
-             completing-read-function
-             "Find definitions of: "
-             symbols-names
-             'commandp
-             t
-             symbol)))
-      (funcall-interactively 'xref-find-definitions function-name))))
+    (funcall-interactively 'xref-find-definitions (symbol-at-point))))
 
 (use-package hi-lock
   :straight nil
