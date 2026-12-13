@@ -974,6 +974,7 @@
   (consult-find-args
    "find . -not ( -wholename */.* -prune ) -not -path '*/node_modules/*'")
   (completion-in-region-function #'consult-completion-in-region)
+  (xref-show-xrefs-function #'consult-xref)
   :config
   (defun my/switch-to-buffer ()
     (interactive)
