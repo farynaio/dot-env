@@ -80,7 +80,7 @@
 
 ;; Display line numbers in programming mode
 (add-hook 'prog-mode-hook 'display-line-numbers-mode)
-(setq display-line-numbers-width 3)           ; Set a minimum width
+(setq-default display-line-numbers-width 3)
 
 (setq calc-internal-prec 20)
 
