@@ -53,6 +53,7 @@ encrypt() {
   gpg --batch --yes --passphrase-fd 3 --symmetric --cipher-algo AES256 -o "$output_file" 3<<<"$PASSWORD"
 }
 
+# If 3rd param is provided it will create tar.gz.gpg archive, just copy otherwise.
 saf_folder_copy() {
   local src_uri="$1"
   local dest_subdir="$2"
@@ -125,10 +126,10 @@ create_encrypted_archive() {
 # Add more saf_folder_copy calls here
 # SAF_* variables are declared in .bashrc
 # TODO probably better to organize these as a loop through array
-# saf_folder_copy "$BACKUP_SAF_BOOKS_URI" "Books" "$BACKUP_BOOKS_FILENAME"
+saf_folder_copy "$BACKUP_SAF_BOOKS_URI" "Books" "$BACKUP_BOOKS_FILENAME"
 saf_folder_copy "$BACKUP_SAF_PASS_URI" "Pass" "$BACKUP_PASS_FILENAME"
-saf_folder_copy "$BACKUP_SAF_VPN_URI" "VPN"
-saf_folder_copy "$BACKUP_SAF_EXPORTS_URI" "Exports"
+# saf_folder_copy "$BACKUP_SAF_VPN_URI" "VPN" "$BACKUP_VPN_FILENAME"
+saf_folder_copy "$BACKUP_SAF_EXPORTS_URI" "Exports" "$BACKUP_EXPORTS_FILENAME"
 
 create_encrypted_archive
 
