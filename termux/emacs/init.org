@@ -1620,6 +1620,16 @@ Including indent-buffer, which should not be called automatically on save."
   (dired-auto-revert-buffer t)
   (dired-clean-confirm-killing-deleted-buffers nil)
   :config
+  (major-mode-hydra-define (dired-mode)
+    (:hint nil :color teal :quit-key "q" :title (with-faicon "folder" "Dired" 1 -0.05))
+    ("Action"
+     (("c" dired-do-compress-to "compress")
+      ("f" find-name-dired "find file by regexp")
+      ("s" find-grep-dired "grep")
+      ("d" epa-dired-do-decrypt "gpg decrypt")
+      ("e" epa-dired-do-encrypt "gpg encrypt")
+      ("v" epa-dired-do-verify "gpg verify"))))
+
   (defun my/dired-unmark-after-copy ()
     "Unmark all files after copy operation."
     (when (derived-mode-p 'dired-mode)
@@ -1770,47 +1780,20 @@ Including indent-buffer, which should not be called automatically on save."
       ("t" projectile-find-tag "tag")
       ("s" projectile-grep "search"))))
 
-  (pretty-hydra-define hydra-org
-    (:hint nil :color teal :quit-key "q" :title (with-faicon "anchor" "Org" 1 -0.05))
-    ("Actions"
-     (("a" org-agenda "agenda")
-      ("c" org-reset-checkbox-state-subtree "reset checkboxes in subtree")
-      ("r" org-reveal "reveal")
-      ;; ("d" my/org-remove-duplicate-lines-in-list "remove list duplicates")
-      ("t" org-toggle-timestamp-type "timestamp toggle")
-      ("l" org-link-archive-at-point "link archive")
-      ;; ("h" org-archive-subtree "archive heading subtree")
-      ;; ("n" org-toggle-narrow-to-subtree "org-toggle-narrow-to-subtree")
-      ("d" org-download-image "download image via URL")
-      ("D" org-download-delete "delete image at point"))
-     "Toggle"
-     (("p" org-appear-mode "org-appear" :toggle t)
-      ("L" org-table-header-line-mode "org-table-header-line-mode" :toggle t)
-      ("i" org-toggle-inline-images "org-toggle-inline-images" :toggle t)
-      ("I" my/image-slicing-mode-toggle "image-slicing-mode" :toggle image-slicing-mode))))
-
-  (defun my/image-slicing-mode-toggle ()
-    (interactive)
-    (setq-local image-slicing-max-width (window-width nil t) * 0.6)
-    (image-slicing-mode (if image-slicing-mode -1 1))
-    (if image-slicing-mode
-        (message "image-slicing-mode enabled")
-      (message "image-slicing-mode disabled")))
-
   ;; (pretty-hydra-define hydra-navigation
   ;;   (:hint nil :color teal :quit-key "q" :title (with-faicon "compass" "Navigation" 1 -0.05))
   ;;   (""
   ;;    (("a" my/consult-ripgrep "ack"))))
 
-  (pretty-hydra-define hydra-registers
-    (:hint nil :color teal :quit-key "q" :title (with-faicon "bookmark" "Registers" 1 -0.05))
-    ("Registers"
-     (("rp" point-to-register "point to register")
-      ("rj" jump-to-register "jump to register"))
-     "Bookmarks"
-     (("b" consult-bookmark "jump or set")
-      ("s" bookmark-save "save bookmarks") ; this probably happens automatically
-      ("l" list-bookmarks "list bookmarks"))))
+  ;; (pretty-hydra-define hydra-registers
+  ;;   (:hint nil :color teal :quit-key "q" :title (with-faicon "bookmark" "Registers" 1 -0.05))
+  ;;   ("Registers"
+  ;;    (("rp" point-to-register "point to register")
+  ;;     ("rj" jump-to-register "jump to register"))
+  ;;    "Bookmarks"
+  ;;    (("b" consult-bookmark "jump or set")
+  ;;     ("s" bookmark-save "save bookmarks") ; this probably happens automatically
+  ;;     ("l" list-bookmarks "list bookmarks"))))
 
   ;; (pretty-hydra-define hydra-git
   ;;   (:hint nil :color teal :quit-key "q" :title (with-alltheicon "git" "Git" 1 -0.05))
@@ -1830,21 +1813,6 @@ Including indent-buffer, which should not be called automatically on save."
      (("o" artbollocks-mode "artbollocks" :toggle t)
       ("<" flyspell-correct-previous "previous" :exit nil)
       (">" flyspell-correct-next "next" :exit nil))))
-
-  (pretty-hydra-define hydra-dev
-    (:hint nil :color teal :quit-key "q" :title (with-faicon "cogs" "Dev" 1 -0.05))
-    ("Action"
-     (("x" xref-find-references-and-replace "replace references")
-      ("u" lorem-ipsum-insert-sentences "lorem ipsum")
-      ("o" my/eglot-organize-imports "organize imports")
-      ("fc" flycheck-mode "flycheck" :toggle t)
-      ("fm" flymake-mode "flymake" :toggle t))
-     "Navigate"
-     (("d" my/xref-find-definitions-at-point "find definitions")
-      ("r" my/xref-find-references-at-point "find references")
-      ("t" projectile-find-tag "find tag")
-      ("s" projectile-grep "git grep")
-      ("i" consult-imenu "imenu"))))
 
   (pretty-hydra-define hydra-tab-bar
     (:hint nil :color teal :quit-key "q" :title (with-faicon "coffee" "tab-bar-mode" 1 -0.05))
@@ -1893,16 +1861,6 @@ Including indent-buffer, which should not be called automatically on save."
       ("d" exwm-workspace-delete "delete")
       ("w" exwm-workspace-move-window "move window"))))
 
-  (pretty-hydra-define hydra-dired
-    (:hint nil :color teal :quit-key "q" :title (with-faicon "folder" "Dired" 1 -0.05))
-    ("Action"
-     (("c" dired-do-compress-to "compress")
-      ("f" find-name-dired "find file by regexp")
-      ("s" find-grep-dired "grep")
-      ("d" epa-dired-do-decrypt "gpg decrypt")
-      ("e" epa-dired-do-encrypt "gpg encrypt")
-      ("v" epa-dired-do-verify "gpg verify"))))
-
   (pretty-hydra-define hydra-saf
     (:hint nil :color teal :quit-key "q" :title (with-faicon "folder-open" "SAF" 1 -0.05))
     ("Browse"
@@ -1931,10 +1889,8 @@ Including indent-buffer, which should not be called automatically on save."
       ("f" my/find-file "find file")
       ("s" my/consult-ripgrep "grep")
       ;; ("g" hydra-git/body "git")
-      ("o" hydra-org/body "org")
       ("n" hydra-denote/body "denote")
       ("j" (org-journal-new-entry t) "journal")
-      ("v" hydra-dev/body "dev")
       ("w" hydra-write/body "write")
       ("r" my/revert-buffer-noconfirm "revert buffer")
       ("R" redraw-display "redraw"))
@@ -1943,13 +1899,12 @@ Including indent-buffer, which should not be called automatically on save."
       ("c" org-capture "org capture")
       ("g" magit-status "git status")
       ("G" hydra-magit/body "git")
-      ("K" browse-kill-ring "browse kill ring")
+      ("k" browse-kill-ring "browse kill ring")
       ("b" ibuffer "ibuffer")
       ("e" evil-mode "evil" :toggle t)
       ("A" abbrev-mode "abbrev-mode" :toggle t))
      ""
      (("x" hydra-exwm/body "EXWM")
-      ("d" hydra-dired/body "dired")
       ("z" my/term "shell")
       ("M" my/notmuch "notmuch")
       ("E" my/elfeed "elfeed")
@@ -2093,23 +2048,31 @@ Including indent-buffer, which should not be called automatically on save."
   (define-key org-mode-map (kbd "<down-mouse-1>") nil)
   (define-key org-mouse-map [mouse-1] #'mouse-set-point)
 
-  ;; (major-mode-hydra-define (org-mode)
-  ;;   (:hint nil :color teal :quit-key "q" :title (with-fileicon "org" "Org" 1 -0.05))
-  ;;   ("Action"
-  ;;    (("t" org-toggle-timestamp-type "timestamp toggle")
-  ;;     ("a" org-link-archive-at-point "link archive")
-  ;;     ("i" org-toggle-inline-images "images toggle" :toggle t)
-  ;;     ("r" my/org-paragraphs-reverse-order "reverse paragraph order")
-  ;;     ("h" org-archive-subtree "archive heading subtree")
-  ;;     ("d" my/org-remove-duplicate-lines-in-list "remove list duplicates")
-  ;;     ("R" org-reset-checkbox-state-subtree "reset all org checkbox in subtree" :exit t)
-  ;;     ("p" my/org-align-tags "align tags" :exit t))
-  ;;    "Toggle"
-  ;;    (("e" my/org-toggle-emphasis "org-ephasis toggle" :toggle t :exit t)
-  ;;     ("l" org-table-header-line-mode "org-table-header-line-mode" :toggle t)
-  ;;     ;; ("ob" afa/org-breadcrums-mode "breadcrumbs" :toggle t)
-  ;;     ("oa" org-appear-mode "org-appear toggle" :toggle t :exit t))
-  ;;    ))
+  (major-mode-hydra-define (org-mode)
+    (:hint nil :color teal :quit-key "q" :title (with-fileicon "org" "Org" 1 -0.05))
+    ("Action"
+     (("r" org-reveal "reveal")
+      ("c" org-reset-checkbox-state-subtree "reset checkboxes in subtree")
+      ;; ("d" my/org-remove-duplicate-lines-in-list "remove list duplicates")
+      ("t" org-toggle-timestamp-type "timestamp type toggle")
+      ("l" org-link-archive-at-point "link archive")
+      ;; ("h" org-archive-subtree "archive heading subtree")
+      ;; ("n" org-toggle-narrow-to-subtree "org-toggle-narrow-to-subtree")
+      ("d" org-download-image "download image via URL")
+      ("D" org-download-delete "delete image at point"))
+     "Toggle"
+     (("p" org-appear-mode "org-appear" :toggle t)
+      ("L" org-table-header-line-mode "org-table-header-line-mode" :toggle t)
+      ("i" org-toggle-inline-images "org-toggle-inline-images" :toggle t)
+      ("I" my/image-slicing-mode-toggle "image-slicing-mode" :toggle image-slicing-mode))))
+
+  (defun my/image-slicing-mode-toggle ()
+    (interactive)
+    (setq-local image-slicing-max-width (window-width nil t) * 0.6)
+    (image-slicing-mode (if image-slicing-mode -1 1))
+    (if image-slicing-mode
+        (message "image-slicing-mode enabled")
+      (message "image-slicing-mode disabled")))
 
   (defun my/org-copy-link ()
     "Copy the org link at point to the kill ring and clipboard, unless cursor is at the end of the buffer or line."
@@ -2791,14 +2754,22 @@ should be continued."
   (warn "tree-sitter not available!"))
 
 (major-mode-hydra-define (prog-mode sgml-mode)
-  (:hint nil :color amaranth :quit-key "q" :title (with-fileicon "jsx-2" "Dev" 1 -0.05))
+  (:hint nil :color teal :quit-key "q" :title (with-fileicon "cogs" "Dev" 1 -0.05))
   ("Action"
-   (
-    ("f" consult-flycheck "flycheck" :exit t)
-    ("<left>" flycheck-previous-error "previous error" :exit t)
-    ("<right>" flycheck-next-error "next error" :exit t)
-    ("o" my/eglot-organize-imports-ts "organize imports" :exit t)
-    ("c" edit-color-stamp "edit color" :exit t))))
+   (("c" flycheck-mode "flycheck" :toggle t)
+    ("o" my/eglot-organize-imports-ts "organize imports")
+    ("c" edit-color-stamp "edit color")
+    ("u" lorem-ipsum-insert-sentences "lorem ipsum")
+    ("x" xref-find-references-and-replace "replace references")
+    ("s" projectile-grep "git grep"))
+   "Navigate"
+   (("." my/xref-find-definitions-at-point "find definition")
+    ("?" my/xref-find-references-at-point "find references")
+    ("," xref-go-back "back")
+    ("f" consult-flycheck "jump to error (flycheck)")
+    ("<left>" flycheck-previous-error "previous error (flycheck)")
+    ("<right>" flycheck-next-error "next error (flycheck)")
+    ("t" projectile-find-tag "find tag"))))
 
 ;; Colorize color names in buffers
 (use-package rainbow-mode
