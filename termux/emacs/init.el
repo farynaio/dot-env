@@ -4664,7 +4664,7 @@ should be continued."
             ("D" . my/notmuch-show-mark-message-junk))
       :hook
       ((notmuch-hello-mode-hook . hl-line-mode)
-       (notmuch-message-mode-hook . turn-off-auto-fill))
+       (notmuch-message-mode-hook . (lambda () (auto-fill-mode -1))))
       :custom
       (notmuch-show-depth-limit 1)
       (notmuch-show-logo nil)
