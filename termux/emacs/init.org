@@ -2058,13 +2058,31 @@ Including indent-buffer, which should not be called automatically on save."
       ("l" org-link-archive-at-point "link archive")
       ;; ("h" org-archive-subtree "archive heading subtree")
       ;; ("n" org-toggle-narrow-to-subtree "org-toggle-narrow-to-subtree")
-      ("d" org-download-image "download image via URL")
+      ("d" my/org-download-image "download image via URL")
       ("D" org-download-delete "delete image at point"))
      "Toggle"
      (("p" org-appear-mode "org-appear" :toggle t)
       ("L" org-table-header-line-mode "org-table-header-line-mode" :toggle t)
       ("i" org-toggle-inline-images "org-toggle-inline-images" :toggle t)
       ("I" my/image-slicing-mode-toggle "image-slicing-mode" :toggle image-slicing-mode))))
+
+  (defun my/org-download-image ()
+    "Fix as original 'org-download-image' doesn't want to work in Termux with local files."
+    (interactive)
+    (unless (fboundp 'org-download-org-mode-p)
+      (error "org-download package not loaded!"))
+    (unless (org-download-org-mode-p)
+      (error "Not org-mode buffer!"))
+    (let* ((kill (current-kill 0))
+           (filepath (read-string "URL or file path: " (if (length< kill 100) kill nil)))
+           (dest-dir (if org-download-image-dir org-download-image-dir "./"))
+           (filename (file-name-nondirectory filepath))
+           (dest-filepath (expand-file-name filename dest-dir)))
+      (if (and (string-match-p "\\(https?\\|s?ftp\\)://" filepath) (not (my/termux-p)))
+          (funcall org-download-image filepath)
+        (copy-file filepath dest-filepath)
+        (insert (format "[[file:%s]]" dest-filepath))
+        (delete-file filepath delete-by-moving-to-trash))))
 
   (defun my/image-slicing-mode-toggle ()
     (interactive)
@@ -2398,8 +2416,7 @@ should be continued."
   (org-sticky-header-always-show-header nil))
 
 (use-package org-download
-  :demand t
-  :commands (org-download-yank)
+  :commands (org-download-image org-download-yank org-download-org-mode-p)
   :custom
   (org-download-timestamp "%Y%m%d-%H%M%S_")
   (org-download-method 'directory)
