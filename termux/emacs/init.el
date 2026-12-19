@@ -584,10 +584,12 @@
   (defun my/magit-quit-session ()
     "Restores the previous window configuration and kills the magit buffer"
     (interactive)
-    (kill-buffer)
+    (kill-current-buffer)
     (jump-to-register :my-magit-fullscreen))
 
-  (define-key magit-status-mode-map (kbd "q") 'my/magit-quit-session)
+  (bind-keys
+   :map magit-status-mode-map
+   ("q" . my/magit-quit-session))
 
   ;; Expand org-mode heading when jumped from Magit https://reddit.com/r/emacs/comments/ayjgpu/magit_orgmode_unfold_containing_headlines_when/eimhxsy/?context=3#eimhxsy
   (defun my/org-mode-expand-entry ()
@@ -4310,7 +4312,7 @@ should be continued."
   ;; kill term buffer after term exit
   (defun my/term-handle-exit (&rest _)
     (let ((kill-buffer-query-functions nil))
-      (kill-buffer (current-buffer))))
+      (kill-current-buffer)))
   (advice-add 'term-handle-exit :after #'my/term-handle-exit)
 
   (defun my/term ()
@@ -4382,7 +4384,7 @@ should be continued."
 ;;     (if (or
 ;;          (string-match "exited abnormally with code.*" state)
 ;;          (string-match "finished" state))
-;;         (kill-buffer (current-buffer))))
+;;         (kill-current-buffer)))
 
 ;;   (defun my/new-shell ()
 ;;     "Always create a new shell buffer."
