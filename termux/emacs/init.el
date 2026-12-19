@@ -408,10 +408,6 @@
 
 (defun my/time () (format-time-string "%T"))
 
-(defun my/kill-current-buffer ()
-  (interactive)
-  (quit-window t))
-
 (defun my/no-messages (fun &rest args)
   ;; (advice-add 'message :around #'ignore)
   (let ((inhibit-message t))
@@ -474,7 +470,7 @@
   ([remap describe-key] . helpful-key)
   ("C-h M" . helpful-macro)
   :map helpful-mode-map
-  ("q" . my/kill-current-buffer)
+  ("q" . kill-current-buffer)
   ("." . set-mark-command)
   :map view-mode-map
   (("C-h x" . helpful-command)
@@ -1441,7 +1437,17 @@ Including indent-buffer, which should not be called automatically on save."
 (use-package ibuffer
   :straight nil
   :commands ibuffer
-  :hook (ibuffer-mode . hl-line-mode))
+  :hook (ibuffer-mode . hl-line-mode)
+  :bind
+  (:map ibuffer-mode-map
+        ("q" . kill-current-buffer)))
+
+(use-package image-mode
+  :straight nil
+  :commands image-mode
+  :bind
+  (:map image-mode-map
+        ("q" . kill-current-buffer)))
 
 (use-package browse-kill-ring
   :commands browse-kill-ring)
@@ -1504,8 +1510,9 @@ Including indent-buffer, which should not be called automatically on save."
  ("C-M-b" . my/jump-matching)
  ("C-M-f" . my/jump-matching)
  ("M-v" .  my/scroll-up-command)
- ("C-v" .  my/scroll-down-command)
- ("C-x C-k" . kill-buffer)) ;; C-v paste doesn't work on Termux so bring back scrolling
+ ("C-v" .  my/scroll-down-command) ;; C-v paste doesn't work on Termux, so bring back scrolling
+ ("C-k" . kill-buffer)
+ ("C-x C-k" . kill-buffer))
 
 (message "Navigation setup finished")
 
