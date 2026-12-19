@@ -1170,7 +1170,13 @@
 
 (use-package expand-region
   :commands (er/expand-region er/contract-region)
-  :bind (("C-'" . er/expand-region)))
+  :bind
+  (:map region-bindings-mode-map
+        ("C-c e" . er/expand-region)
+        ("C-c c" . er/contract-region))
+  :config
+  (unbind-key "c" region-bindings-mode-map)
+  (unbind-key "e" region-bindings-mode-map))
 
 (use-package region-bindings-mode
   :demand t
