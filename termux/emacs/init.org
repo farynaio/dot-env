@@ -1590,150 +1590,6 @@ Including indent-buffer, which should not be called automatically on save."
 
 (message "Encryption setup finished")
 #+end_src
-* Dired
-#+begin_src emacs-lisp
-(use-package dired
-  :demand t
-  :straight nil
-  :bind
-  (:map dired-mode-map
-        ("C-s" . consult-line)
-        ("C-t" . hydra-tab-bar/body)
-        ("<backspace>" . dired-up-directory)
-        ("DEL" . dired-up-directory) ; optional
-        ("W" . my/dired-copy-path-to-file-as-kill)
-        ("M-w" . dired-copy-filename-as-kill)
-        ("RET" .  dired-find-file)
-        ("/" . consult-line))
-  :hook (dired-mode . dired-hide-details-mode)
-  :custom
-  (enable-command 'dired-find-alternate-file)
-  (dired-kill-when-opening-new-dired-buffer t)
-  (dired-kill-buffer-also nil)
-  (dired-dwim-target t)
-  (dired-keep-marker-copy nil)
-  (dired-listing-switches "-al --group-directories-first")
-  ;; (dired-listing-switches "-goah --group-directories-first --time-style=long-iso")
-  (dired-recursive-deletes 'always)
-  (dired-recursive-copies 'always)
-  (dired-deletion-confirmer 'y-or-n-p)
-  (dired-auto-revert-buffer t)
-  (dired-clean-confirm-killing-deleted-buffers nil)
-  :config
-  (major-mode-hydra-define (dired-mode)
-    (:hint nil :color teal :quit-key "q" :title (with-faicon "folder" "Dired" 1 -0.05))
-    ("Action"
-     (("c" dired-do-compress-to "compress")
-      ("f" find-name-dired "find file by regexp")
-      ("s" find-grep-dired "grep")
-      ("d" epa-dired-do-decrypt "gpg decrypt")
-      ("e" epa-dired-do-encrypt "gpg encrypt")
-      ("v" epa-dired-do-verify "gpg verify"))))
-
-  (defun my/dired-unmark-after-copy ()
-    "Unmark all files after copy operation."
-    (when (derived-mode-p 'dired-mode)
-      (call-interactively 'dired-unmark-all-marks)))
-  ;; (advice-add 'dired-do-copy :after #'my/dired-unmark-after-copy)
-  ;; (advice-remove 'dired-do-copy  #'my/dired-unmark-after-copy)
-
-  (add-hook 'dired-mode-hook
-            (lambda ()
-              (when (file-remote-p default-directory)
-                (setq-local delete-by-moving-to-trash nil))))
-
-  (defun my/dired-marked-count ()
-    (when (and (derived-mode-p 'dired-mode)
-               (memq last-command
-                     '(dired-mark dired-unmark dired-mark-subtree
-                                  dired-mark-files-regexp dired-mark-if dired-mark-sexp)))
-      (message "%d marked" (length (dired-get-marked-files nil)))))
-  (add-hook 'post-command-hook #'my/dired-marked-count)
-
-  (defun my/sudo-dired ()
-    "Run Dired in sudo mode."
-    (interactive)
-    (dired "/sudo::/"))
-
-  (add-hook 'dired-mode-hook
-            (lambda ()
-              (when (and recentf-mode (buffer-file-name)) (recentf-add-file (buffer-file-name)))))
-  (define-key dired-mode-map [mouse-1] nil)
-  (define-key dired-mode-map [mouse-2] nil)
-
-  ;; jump to the first file
-  (defun dired-back-to-top ()
-    (interactive)
-    (beginning-of-buffer)
-    (dired-next-line 1))
-  (define-key dired-mode-map (vector 'remap 'beginning-of-buffer) 'dired-back-to-top)
-
-  ;; jump to the last file
-  (defun dired-jump-to-bottom ()
-    (interactive)
-    (end-of-buffer)
-    (dired-next-line -1))
-  (define-key dired-mode-map (vector 'remap 'end-of-buffer) 'dired-jump-to-bottom)
-
-  (defun my/dired-copy-path-to-file-as-kill (&optional arg)
-    "Copy current file path into the kill ring."
-    (interactive "P")
-    (let ((string
-           (or (dired-get-subdir)
-               (mapconcat #'identity
-                          (if arg
-                              (cond ((zerop (prefix-numeric-value arg))
-                                     (dired-get-marked-files))
-                                    ((consp arg)
-                                     (dired-get-marked-files t))
-                                    (t
-                                     (dired-get-marked-files
-                                      'no-dir (prefix-numeric-value arg))))
-                            (dired-get-marked-files 'no-dir))
-                          " "))))
-      (unless (string= string "")
-        (let ((new-kill (concat (expand-file-name string default-directory))))
-          (kill-new new-kill)
-          (message "%s" new-kill))))))
-
-(message "Dired setup finished")
-#+end_src
-* Evil
-#+begin_src emacs-lisp
-(use-package evil
-  :commands evil-mode
-  :bind
-  (:map evil-normal-state-map
-        ("C-f" . hydra-base/body)
-        :map evil-insert-state-map
-        ("C-f" . hydra-base/body)
-        :map evil-motion-state-map
-        ("C-f" . hydra-base/body))
-  :custom
-  (evil-respect-visual-line-mode t)
-  (evil-undo-system 'undo-fu)
-  (evil-want-C-u-scrol t)
-  (evil-want-fine-undo t)
-  (evil-want-C-i-jump nil)
-  (evil-search-module 'evil-search)
-  (evil-shift-width tab-width)
-  (evil-cross-lines t)
-  (evil-mode-line-format '(before . mode-line-modes))
-  (evil-normal-state-tag " Evil[N] ")
-  (evil-insert-state-tag " Evil[I] ")
-  (evil-visual-state-tag " Evil[V] ")
-  (evil-emacs-state-tag " Evil[E] ")
-  (evil-replace-state-tag " Evil[R] ")
-  (evil-motion-state-tag " Evil[M] ")
-  :config
-  (defalias 'forward-evil-word #'forward-evil-symbol)
-
-  (evil-define-key 'normal 'global-map
-    (kbd "u") #'undo-fu-only-undo
-    (kbd "C-r") #'undo-fu-only-redo))
-
-(message "Evil setup finished")
-#+end_src
 * Hydra
 #+begin_src emacs-lisp
 (use-package major-mode-hydra
@@ -1911,6 +1767,150 @@ Including indent-buffer, which should not be called automatically on save."
       ("S" hydra-saf/body "SAF")))))
 
 (message "Hydra setup finished")
+#+end_src
+* Evil
+#+begin_src emacs-lisp
+(use-package evil
+  :commands evil-mode
+  :bind
+  (:map evil-normal-state-map
+        ("C-f" . hydra-base/body)
+        :map evil-insert-state-map
+        ("C-f" . hydra-base/body)
+        :map evil-motion-state-map
+        ("C-f" . hydra-base/body))
+  :custom
+  (evil-respect-visual-line-mode t)
+  (evil-undo-system 'undo-fu)
+  (evil-want-C-u-scrol t)
+  (evil-want-fine-undo t)
+  (evil-want-C-i-jump nil)
+  (evil-search-module 'evil-search)
+  (evil-shift-width tab-width)
+  (evil-cross-lines t)
+  (evil-mode-line-format '(before . mode-line-modes))
+  (evil-normal-state-tag " Evil[N] ")
+  (evil-insert-state-tag " Evil[I] ")
+  (evil-visual-state-tag " Evil[V] ")
+  (evil-emacs-state-tag " Evil[E] ")
+  (evil-replace-state-tag " Evil[R] ")
+  (evil-motion-state-tag " Evil[M] ")
+  :config
+  (defalias 'forward-evil-word #'forward-evil-symbol)
+
+  (evil-define-key 'normal 'global-map
+    (kbd "u") #'undo-fu-only-undo
+    (kbd "C-r") #'undo-fu-only-redo))
+
+(message "Evil setup finished")
+#+end_src
+* Dired
+#+begin_src emacs-lisp
+(use-package dired
+  :demand t
+  :straight nil
+  :bind
+  (:map dired-mode-map
+        ("C-s" . consult-line)
+        ("C-t" . hydra-tab-bar/body)
+        ("<backspace>" . dired-up-directory)
+        ("DEL" . dired-up-directory) ; optional
+        ("W" . my/dired-copy-path-to-file-as-kill)
+        ("M-w" . dired-copy-filename-as-kill)
+        ("RET" .  dired-find-file)
+        ("/" . consult-line))
+  :hook (dired-mode . dired-hide-details-mode)
+  :custom
+  (enable-command 'dired-find-alternate-file)
+  (dired-kill-when-opening-new-dired-buffer t)
+  (dired-kill-buffer-also nil)
+  (dired-dwim-target t)
+  (dired-keep-marker-copy nil)
+  (dired-listing-switches "-al --group-directories-first")
+  ;; (dired-listing-switches "-goah --group-directories-first --time-style=long-iso")
+  (dired-recursive-deletes 'always)
+  (dired-recursive-copies 'always)
+  (dired-deletion-confirmer 'y-or-n-p)
+  (dired-auto-revert-buffer t)
+  (dired-clean-confirm-killing-deleted-buffers nil)
+  :config
+  (major-mode-hydra-define (dired-mode)
+    (:hint nil :color teal :quit-key "q" :title (with-faicon "folder" "Dired" 1 -0.05))
+    ("Action"
+     (("c" dired-do-compress-to "compress")
+      ("f" find-name-dired "find file by regexp")
+      ("s" find-grep-dired "grep")
+      ("d" epa-dired-do-decrypt "gpg decrypt")
+      ("e" epa-dired-do-encrypt "gpg encrypt")
+      ("v" epa-dired-do-verify "gpg verify"))))
+
+  (defun my/dired-unmark-after-copy ()
+    "Unmark all files after copy operation."
+    (when (derived-mode-p 'dired-mode)
+      (call-interactively 'dired-unmark-all-marks)))
+  ;; (advice-add 'dired-do-copy :after #'my/dired-unmark-after-copy)
+  ;; (advice-remove 'dired-do-copy  #'my/dired-unmark-after-copy)
+
+  (add-hook 'dired-mode-hook
+            (lambda ()
+              (when (file-remote-p default-directory)
+                (setq-local delete-by-moving-to-trash nil))))
+
+  (defun my/dired-marked-count ()
+    (when (and (derived-mode-p 'dired-mode)
+               (memq last-command
+                     '(dired-mark dired-unmark dired-mark-subtree
+                                  dired-mark-files-regexp dired-mark-if dired-mark-sexp)))
+      (message "%d marked" (length (dired-get-marked-files nil)))))
+  (add-hook 'post-command-hook #'my/dired-marked-count)
+
+  (defun my/sudo-dired ()
+    "Run Dired in sudo mode."
+    (interactive)
+    (dired "/sudo::/"))
+
+  (add-hook 'dired-mode-hook
+            (lambda ()
+              (when (and recentf-mode (buffer-file-name)) (recentf-add-file (buffer-file-name)))))
+  (define-key dired-mode-map [mouse-1] nil)
+  (define-key dired-mode-map [mouse-2] nil)
+
+  ;; jump to the first file
+  (defun dired-back-to-top ()
+    (interactive)
+    (beginning-of-buffer)
+    (dired-next-line 1))
+  (define-key dired-mode-map (vector 'remap 'beginning-of-buffer) 'dired-back-to-top)
+
+  ;; jump to the last file
+  (defun dired-jump-to-bottom ()
+    (interactive)
+    (end-of-buffer)
+    (dired-next-line -1))
+  (define-key dired-mode-map (vector 'remap 'end-of-buffer) 'dired-jump-to-bottom)
+
+  (defun my/dired-copy-path-to-file-as-kill (&optional arg)
+    "Copy current file path into the kill ring."
+    (interactive "P")
+    (let ((string
+           (or (dired-get-subdir)
+               (mapconcat #'identity
+                          (if arg
+                              (cond ((zerop (prefix-numeric-value arg))
+                                     (dired-get-marked-files))
+                                    ((consp arg)
+                                     (dired-get-marked-files t))
+                                    (t
+                                     (dired-get-marked-files
+                                      'no-dir (prefix-numeric-value arg))))
+                            (dired-get-marked-files 'no-dir))
+                          " "))))
+      (unless (string= string "")
+        (let ((new-kill (concat (expand-file-name string default-directory))))
+          (kill-new new-kill)
+          (message "%s" new-kill))))))
+
+(message "Dired setup finished")
 #+end_src
 * Org
 #+begin_src emacs-lisp
