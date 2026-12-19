@@ -4307,24 +4307,25 @@ should be continued."
 (use-package term
   :straight nil
   :commands (term my/term)
-  :bind (:map term-raw-map
-              ("M-x" . nil)
-              ("C-x" . nil)
-              ("C-f" . nil)
-              ("C-t" . nil)
-              ("C-g" . nil)
-              ("C-x <left>" . nil)
-              ("C-x <right>" . nil)
-              ("C-h" . nil)
-              ("C-h k" . nil)
-              ("C-x b" . switch-to-buffer)
-              ("C-c b" . consult-bookmark)
-              ("C-x 2" . my/split-window-down)
-              ("C-x 3" . my/split-window-right)
-              ("C-x <left>" . tab-bar-switch-to-prev-tab)
-              ("C-x C-<left>" . tab-bar-switch-to-prev-tab)
-              ("C-x <right>" . tab-bar-switch-to-next-tab)
-              ("C-x C-<right>" . tab-bar-switch-to-next-tab))
+  :bind
+  (:map term-raw-map
+        ("M-x" . nil)
+        ("C-x" . nil)
+        ("C-f" . nil)
+        ("C-t" . nil)
+        ("C-g" . nil)
+        ("C-x <left>" . nil)
+        ("C-x <right>" . nil)
+        ("C-h" . nil)
+        ("C-h k" . nil)
+        ("C-x b" . switch-to-buffer)
+        ("C-c b" . consult-bookmark)
+        ("C-x 2" . my/split-window-down)
+        ("C-x 3" . my/split-window-right)
+        ("C-x <left>" . tab-bar-switch-to-prev-tab)
+        ("C-x C-<left>" . tab-bar-switch-to-prev-tab)
+        ("C-x <right>" . tab-bar-switch-to-next-tab)
+        ("C-x C-<right>" . tab-bar-switch-to-next-tab))
   :config
   (set-face-attribute 'term-color-green nil :foreground "#00c06f" :background "#2a5045")
 
