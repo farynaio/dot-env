@@ -2395,7 +2395,8 @@ should be continued."
   ;;         (denote-rename-file-using-front-matter buffer-file-name)))))
   ;; (add-hook 'before-save-hook #'my/denote-rename-on-save-based-on-front-matter)
   ;; (remove-hook 'before-save-hook #'my/denote-rename-on-save-based-on-front-matter)
-  (denote-rename-buffer-mode 1))
+  ;; (denote-rename-buffer-mode 1)
+)
 
 (message "Notes setup finished")
 
