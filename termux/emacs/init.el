@@ -1517,7 +1517,6 @@ Including indent-buffer, which should not be called automatically on save."
  ("C-M-f" . my/jump-matching)
  ("M-v" .  my/scroll-up-command)
  ("C-v" .  my/scroll-down-command) ;; C-v paste doesn't work on Termux, so bring back scrolling
- ("C-k" . kill-buffer)
  ("C-x C-k" . kill-buffer))
 
 (message "Navigation setup finished")
