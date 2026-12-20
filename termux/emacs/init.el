@@ -2410,6 +2410,7 @@ should be continued."
   (denote-rename-confirmations nil)
   (denote-save-buffers t)
   (denote-sort-keywords t)
+  (denote-rename-buffer-function 'my/denote-rename-buffer)
   :config
   ;; (defun my/denote-rename-on-save-based-on-front-matter ()
   ;;   "Rename the current Denote file, if needed, based on front matter, upon saving the file."
@@ -2420,8 +2421,17 @@ should be continued."
   ;;         (denote-rename-file-using-front-matter buffer-file-name)))))
   ;; (add-hook 'before-save-hook #'my/denote-rename-on-save-based-on-front-matter)
   ;; (remove-hook 'before-save-hook #'my/denote-rename-on-save-based-on-front-matter)
-  ;; (denote-rename-buffer-mode 1)
-)
+  (denote-rename-buffer-mode 1)
+(defun my/denote-rename-buffer (&optional buffer)
+  "Rename current buffer or optional BUFFER with `denote-rename-buffer-format'.
+The symbol of this function is the default value of the user
+option `denote-rename-buffer-function' and is thus used by the
+`denote-rename-buffer-mode'."
+  (when-let* ((file (buffer-file-name buffer))
+              ((denote-file-has-identifier-p file))
+              (new-name (concat (denote-rename-buffer--format (or buffer (current-buffer))) (when (string-suffix-p ".gpg" file) " (GPG)")))
+              ((not (string-blank-p new-name))))
+    (rename-buffer (denote-format-buffer-name new-name) :unique))))
 
 (message "Notes setup finished")
 
