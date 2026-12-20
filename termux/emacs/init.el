@@ -1455,6 +1455,13 @@ Including indent-buffer, which should not be called automatically on save."
   (:map image-mode-map
         ("q" . kill-current-buffer)))
 
+(use-package archive-mode
+  :straight nil
+  :commands archive-mode
+  :bind
+  (:map archive-mode-map
+        ("q" . kill-current-buffer)))
+
 (use-package browse-kill-ring
   :commands browse-kill-ring)
 
