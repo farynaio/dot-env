@@ -4044,13 +4044,17 @@ Try:
          (nov-mode . my/nov-init))
   :bind
   (:map nov-mode-map
-        ("q" . kill-current-buffer))
+        ("q" . kill-current-buffer)
+        ("k" . nov-history-back)
+        ("l" . nov-history-forward))
   :preface
   (defun my/nov-init ()
     (setq-local visual-fill-column-center-text t)
+    (setq-local visual-fill-column-width 100)
+    (setq-local visual-line-fringe-indicators '(nil nil))
     (face-remap-add-relative 'variable-pitch :family "Liberation Serif" :height 1.5))
   :custom
-  (nov-text-width 75)
+  (nov-text-width 100)
   (visual-fill-column-center-text t))
 (message "Reading setup finished")
 #+end_src
