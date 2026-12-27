@@ -3925,6 +3925,7 @@ option `denote-rename-buffer-function' and is thus used by the
          (nov-mode . my/nov-init))
   :bind
   (:map nov-mode-map
+        ("RET" . nov-scroll-down)
         ("q" . kill-current-buffer)
         ("k" . nov-history-back)
         ("l" . nov-history-forward)
@@ -3932,12 +3933,11 @@ option `denote-rename-buffer-function' and is thus used by the
   :preface
   (defun my/nov-init ()
     (setq-local visual-fill-column-center-text t)
-    (setq-local visual-fill-column-width 100)
+    (setq-local visual-fill-column-width 120)
     (setq-local visual-line-fringe-indicators '(nil nil))
-    (face-remap-add-relative 'variable-pitch :family "Liberation Serif" :height 1.5))
+    (face-remap-add-relative 'variable-pitch :family "Liberation Serif" :height 1.3))
   :custom
-  (nov-text-width 100)
-  (visual-fill-column-center-text t)
+  (nov-text-width nil)
   :config
   (defun my/nov-search (pattern)
     (interactive "sEnter search pattern: ")
