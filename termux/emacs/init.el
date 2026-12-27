@@ -415,6 +415,12 @@
   ;; (advice-remove 'message #'ignore)
   )
 
+(defun my/kill-current-buffer ()
+  "Kill current buffer and delete it's window."
+  (interactive)
+  (kill-current-buffer)
+  (my/delete-window))
+
 (defun my/func-call (&rest func)
   "Call `func' (function or functions) interactively."
   (interactive)
@@ -470,7 +476,7 @@
   ([remap describe-key] . helpful-key)
   ("C-h M" . helpful-macro)
   :map helpful-mode-map
-  ("q" . kill-current-buffer)
+  ("q" . my/kill-current-buffer)
   ("." . set-mark-command)
   :map view-mode-map
   (("C-h x" . helpful-command)
@@ -673,6 +679,12 @@
   (interactive)
   (delete-window)
   (balance-windows))
+
+(defun my/kill-current-buffer ()
+  "Kill current buffer and delete it's window."
+  (interactive)
+  (kill-current-buffer)
+  (my/delete-window))
 
 (defun my/split-window-down ()
   (interactive)
