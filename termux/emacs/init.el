@@ -811,22 +811,6 @@
   ;; Integrate with elfeed and eww
   (add-to-list 'shr-external-rendering-functions '(img . image-slicing-tag-img)))
 
-(use-package openwith
-  :demand t
-  :config
-  (setq openwith-associations
-        (list
-         (list (openwith-make-extension-regexp '("pdf")) "okular" '(file))
-         (list (openwith-make-extension-regexp '("doc" "docx" "odt" "ods" "odp" "xls" "xlsx" "ppt" "pptx")) "libreoffice" '(file))))
-
-  (unless (executable-find "okular")
-    (warn "'okular' not found, pdf files can't be viewed!"))
-
-  (unless (executable-find "libreoffice")
-    (warn "'libreoffice' not found, office files can't be edited!"))
-
-  (openwith-mode 1))
-
 (use-package avy
   :bind
   (("C-c ;" . avy-goto-char-timer)
@@ -3953,6 +3937,24 @@ option `denote-rename-buffer-function' and is thus used by the
   :custom
   (nov-text-width 100)
   (visual-fill-column-center-text t))
+
+(use-package openwith
+  :demand t
+  :config
+  (setq openwith-associations
+        (list
+         (list (openwith-make-extension-regexp '("pdf")) "okular" '(file))
+         ;; (list (openwith-make-extension-regexp '("epub")) "okular" '(file))
+         (list (openwith-make-extension-regexp '("doc" "docx" "odt" "ods" "odp" "xls" "xlsx" "ppt" "pptx")) "libreoffice" '(file))))
+
+  (unless (executable-find "okular")
+    (warn "'okular' not found, pdf files can't be viewed!"))
+
+  (unless (executable-find "libreoffice")
+    (warn "'libreoffice' not found, office files can't be edited!"))
+
+  (openwith-mode 1))
+
 (message "Reading setup finished")
 
 (straight-register-package 'elfeed)
