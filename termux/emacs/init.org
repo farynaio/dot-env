@@ -4030,7 +4030,8 @@ Try:
   (:map nov-mode-map
         ("q" . kill-current-buffer)
         ("k" . nov-history-back)
-        ("l" . nov-history-forward))
+        ("l" . nov-history-forward)
+        ("s" . my/nov-search))
   :preface
   (defun my/nov-init ()
     (setq-local visual-fill-column-center-text t)
@@ -4039,7 +4040,39 @@ Try:
     (face-remap-add-relative 'variable-pitch :family "Liberation Serif" :height 1.5))
   :custom
   (nov-text-width 100)
-  (visual-fill-column-center-text t))
+  (visual-fill-column-center-text t)
+  :config
+  (defun my/nov-search (pattern)
+    (interactive "sEnter search pattern: ")
+    (let* ((index 1)
+           (results '())
+           (docs nov-documents))
+      (while (< index (1- (length docs)))
+        (let ((doc (aref docs index)))
+          (let ((id (car doc))
+                (path (cdr doc)))
+            (unless (seq-find (lambda (item) (string-match-p (car item) path))
+                              image-type-file-name-regexps)
+              (with-temp-buffer
+                (insert (nov-slurp path))
+                (goto-char (point-min))
+                (when (search-forward pattern nil t)
+                  (nov-render-html)
+                  (goto-char (point-min))
+                  (while (search-forward pattern nil t)
+                    (setq results
+                          (cons (list (format "%d: %s" index
+                                              (replace-regexp-in-string "\n" " "
+                                                                        (thing-at-point 'line)))
+                                      index (point))
+                                results)))))))
+          (setq index (1+ index)))
+        (if results
+            (let* ((choice (completing-read "Jump to: " (mapcar #'car results)))
+                   (match (cl-find-if (lambda (r) (string= (car r) choice)) results)))
+              (nov-goto-document (cadr match))
+              (goto-char (caddr match)))
+          (message "No matches found for %s" pattern))))))
 
 (use-package openwith
   :demand t
